@@ -1,0 +1,115 @@
+:root {
+  --color-primario: #2563eb;
+  --color-primario-hover: #1d4ed8;
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-borde: #e2e8f0;
+  --fuente-base: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezado-principal {
+  padding: 0.75rem 1.25rem;
+}
+
+.contenido-principal {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.tarjeta-bienvenida {
+  position: relative;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.acceso-admin {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.cuadrito-admin {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.cuadrito-admin:hover {
+  border-color: var(--color-primario);
+  transform: scale(1.05);
+}
+
+.cuadrito-admin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-bienvenida h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.tarjeta-bienvenida p {
+  color: var(--color-texto-suave);
+  line-height: 1.5;
+  margin-bottom: 1.75rem;
+}
+
+.btn-acceso {
+  display: inline-block;
+  width: 100%;
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-acceso:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.pie-pagina {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
