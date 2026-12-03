@@ -1,0 +1,126 @@
+ :root {
+  --color-primario: #2563eb;
+  --color-primario-hover: #1d4ed8;
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-borde: #e2e8f0;
+  --fuente-base: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezado-principal {
+  padding: 0.75rem 1.25rem;
+}
+
+.enlace-volver {
+  text-decoration: none;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.enlace-volver:hover {
+  color: var(--color-primario);
+}
+
+.contenido-principal {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.tarjeta-login {
+  position: relative;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-login h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.formulario-login {
+  text-align: left;
+}
+
+.campo {
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  margin-bottom: 0.4rem;
+}
+
+.campo input[type="text"],
+.campo input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--fuente-base);
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+}
+
+.campo input[type="text"]:focus,
+.campo input[type="password"]:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.btn-entrar {
+  display: inline-block;
+  width: 100%;
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  border: none;
+  font-family: var(--fuente-base);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.btn-entrar:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.pie-pagina {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
