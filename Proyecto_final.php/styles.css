@@ -1,0 +1,87 @@
+
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo de las páginas */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+/* Contenedor principal */
+.contenedor {
+    background-color: white;
+    width: 90%;
+    max-width: 600px;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Títulos */
+h1 {
+    color: #4a4a8a;
+    margin-bottom: 20px;
+}
+
+/* Texto */
+p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* Contenedor de botones */
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Enlaces */
+a {
+    text-decoration: none;
+}
+
+/* Botones */
+button {
+    background-color: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efecto al pasar el cursor */
+button:hover {
+    background-color: #764ba2;
+    transform: scale(1.05);
+}
+
+/* Adaptación a celulares */
+@media (max-width: 480px) {
+    .contenedor {
+        padding: 25px;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
