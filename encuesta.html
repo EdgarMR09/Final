@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta de Uso del Teléfono</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div id="mensajesError" style="color: red; font-weight: bold;"></div>
+
+    <!-- Formulario de la encuesta -->
+    <form id="formEncuesta">
+        <h2>CUANTAS HORAS USAS EL TELEFONO</h2>
+        <select id="Horas" size="6" name="horas" required>
+            <option value="MENOS DE 1 HORA">MENOS DE 1 HORA</option>
+            <option value="1 A 2 HORAS">1 A 2 HORAS</option>
+            <option value="3 A 4 HORAS">3 A 4 HORAS</option>
+            <option value="5 A 6 HORAS">5 A 6 HORAS</option>
+            <option value="7 A 8 HORAS">7 A 8 HORAS</option>
+            <option value="MAS DE 8 HORAS">MAS DE 8 HORAS</option>
+        </select>
+
+        <h2>CUALES APPS PRODUCTIVAS USAS</h2>
+        <label for="prod-1">
+            <input type="checkbox" value="GOOGLE CALENDAR" id="prod-1" name="apps_productivas[]">
+            GOOGLE CALENDAR
+        </label><br><br>
+        <label for="prod-2">
+            <input type="checkbox" value="NOTION" id="prod-2" name="apps_productivas[]">
+            NOTION
+        </label><br><br>
+        <label for="prod-3">
+            <input type="checkbox" value="DUOLINGO" id="prod-3" name="apps_productivas[]">
+            DUOLINGO
+        </label><br><br>
+        <label for="prod-4">
+            <input type="checkbox" value="MICROSOFT OFFICE / GOOGLE DOCS" id="prod-4" name="apps_productivas[]">
+            MICROSOFT OFFICE / GOOGLE DOCS
+        </label><br><br>
+        <label for="prod-5">
+            <input type="checkbox" value="TRELLO / ASANA" id="prod-5" name="apps_productivas[]">
+            TRELLO / ASANA
+        </label><br><br>
+        <label for="prod-6">
+            <input type="checkbox" value="NINGUNA" id="prod-6" name="apps_productivas[]">
+            NINGUNA
+        </label><br><br>
+
+        <h2>CUALES APPS NO PRODUCTIVAS USAS</h2>
+        <label for="noprod-1">
+            <input type="checkbox" value="TIKTOK" id="noprod-1" name="apps_no_productivas[]">
+            TIKTOK
+        </label><br><br>
+        <label for="noprod-2">
+            <input type="checkbox" value="INSTAGRAM" id="noprod-2" name="apps_no_productivas[]">
+            INSTAGRAM
+        </label><br><br>  
+        <label for="noprod-3">
+            <input type="checkbox" value="FACEBOOK" id="noprod-3" name="apps_no_productivas[]">
+            FACEBOOK
+        </label><br><br>  
+        <label for="noprod-4">
+            <input type="checkbox" value="YOUTUBE" id="noprod-4" name="apps_no_productivas[]">
+            YOUTUBE
+        </label><br><br>  
+        <label for="noprod-5">
+            <input type="checkbox" value="VIDEOJUEGOS" id="noprod-5" name="apps_no_productivas[]">
+            VIDEOJUEGOS
+        </label><br><br> 
+        <label for="noprod-6">
+            <input type="checkbox" value="X (TWITTER)" id="noprod-6" name="apps_no_productivas[]">
+            X (TWITTER)
+        </label><br><br>
+
+        <h2>DATOS DEL USUARIO</h2>
+        <label for="nombre">Nombre completo:</label><br>
+        <input type="text" id="nombre" name="nombre" required><br><br>
+        <label for="correo">Correo electrónico:</label><br>
+        <input type="email" id="correo" name="correo" required><br><br>
+        <label for="edad">Edad:</label><br>
+        <input type="number" id="edad" name="edad" min="1" max="120" required><br><br>
+        
+        <button type="submit">Enviar</button>
+    </form>
+
+    <div id="resultadosEncuesta" style="display: none;"></div>
+
+    <script>
+        function escaparHTML(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        document.getElementById('formEncuesta').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let errores = [];
+            const divErrores = document.getElementById('mensajesError');
+            divErrores.innerHTML = '';
+            const horasSelect = document.getElementById('Horas');
+            if (horasSelect.selectedIndex === -1) {
+                errores.push("Debes seleccionar cuántas horas usas el teléfono.");
+            }
+            const prodChecks = document.querySelectorAll('input[name="apps_productivas[]"]:checked');
+            if (prodChecks.length === 0) {
+                errores.push("Debes seleccionar al menos una opción en apps productivas.");
+            }
+            const noprodChecks = document.querySelectorAll('input[name="apps_no_productivas[]"]:checked');
+            if (noprodChecks.length === 0) {
+                errores.push("Debes seleccionar al menos una opción en apps no productivas.");
+            }
+            const nombre = document.getElementById('nombre').value.trim();
+            if (!/^[a-zA-ZÁÉÍÓÚáéíóúÑñ\s]{3,}$/.test(nombre)) {
+                errores.push("El nombre completo debe tener al menos 3 letras y no contener números.");
+            }
+            const correo = document.getElementById('correo').value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+                errores.push("El formato del correo electrónico no es válido.");
+            }
+            const edad = Number(document.getElementById('edad').value);
+            if (!Number.isInteger(edad) || edad < 1 || edad > 120) {
+                errores.push("Ingresa una edad válida entre 1 y 120.");
+            }
+            if (errores.length > 0) {
+                divErrores.innerHTML = "<ul><li>" + errores.join("</li><li>") + "</li></ul>";
+                window.scrollTo(0, 0);
+                return;
+            }
+            if (!confirm("¿Confirmas que deseas enviar tus respuestas?")) {
+                return;
+            }
+            const horasValor = horasSelect.value;
+            const totalProductivas = prodChecks.length;
+            const totalNoProductivas = noprodChecks.length;
+            const totalGeneral = totalProductivas + totalNoProductivas;
+
+            let html = `<p style="color: green; font-weight: bold;">¡Encuesta enviada correctamente!</p>`;
+            html += `<h2>Datos del usuario:</h2>`;
+            html += `<p><strong>Nombre:</strong> ${escaparHTML(nombre)}</p>`;
+            html += `<p><strong>Correo electrónico:</strong> ${escaparHTML(correo)}</p>`;
+            html += `<p><strong>Edad:</strong> ${edad} años</p>`;
+            html += `<br><h2>Horas de uso del teléfono:</h2>`;
+            html += `<h3>${escaparHTML(horasValor)}</h3>`;
+            html += `<br><h2>Apps Productivas:</h2>`;
+            if (totalProductivas > 0) {
+                prodChecks.forEach(item => {
+                    html += `<h3>${escaparHTML(item.value)}</h3>`;
+                });
+            } else {
+                html += `<p>No seleccionaste ningún elemento</p>`;
+            }
+            html += `<p><strong>Total de apps productivas seleccionadas:</strong> ${totalProductivas}</p>`;
+            html += `<br><h2>Apps No Productivas:</h2>`;
+            if (totalNoProductivas > 0) {
+                noprodChecks.forEach(item => {
+                    html += `<h3>${escaparHTML(item.value)}</h3>`;
+                });
+            } else {
+                html += `<p>No seleccionaste ningún elemento</p>`;
+            }
+            html += `<p><strong>Total de apps no productivas seleccionadas:</strong> ${totalNoProductivas}</p>`;
+            html += `<br><h2>Total general de elementos seleccionados: ${totalGeneral}</h2>`;
+            html += `<br><button type="button" onclick="volverAEncuesta()">Responder de nuevo</button>`;
+            document.getElementById('formEncuesta').style.display = 'none';
+            const divResultados = document.getElementById('resultadosEncuesta');
+            divResultados.innerHTML = html;
+            divResultados.style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        function volverAEncuesta() {
+            document.getElementById('formEncuesta').reset();
+            document.getElementById('resultadosEncuesta').style.display = 'none';
+            document.getElementById('formEncuesta').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
