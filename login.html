@@ -18,10 +18,11 @@
     <section class="tarjeta-login">
       <article>
         <h2>Iniciar sesión</h2>
+        <p id="mensaje-error" hidden>Usuario o contraseña incorrectos.</p>
         <form action="validar.php" method="POST" class="formulario-login">
           <div class="campo">
             <label for="usuario">Usuario:</label>
-            <input type="text" id="usuario" name="usuario" required>
+            <input type="text" id="usuario" name="usuario" autofocus required>
           </div>
 
           <div class="campo">
@@ -38,6 +39,8 @@
   <footer class="pie-pagina">
     <p>&copy; 2026 Sistema de Análisis de Uso de Aplicaciones</p>
   </footer>
+
+  <script src="login.js" defer></script>
 
 </body>
 </html>
