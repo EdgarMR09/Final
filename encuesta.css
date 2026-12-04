@@ -1,0 +1,194 @@
+:root {
+  --color-primario: #d8141e;
+  --color-primario-hover: #1fd699;
+  --color-fondo: #e8f1f5;
+  --color-superficie: #4bdbe0;
+  --color-texto: #0f172a;
+  --color-borde: #37c3e6;
+  --fuente-base: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+#formEncuesta {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+  max-width: 580px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+#formEncuesta h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  margin-top: 1.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+#formEncuesta h2:first-of-type {
+  margin-top: 0;
+}
+
+#formEncuesta br {
+  display: none;
+}
+
+#Horas {
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: var(--fuente-base);
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  overflow-y: auto;
+}
+
+#Horas:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+#Horas option {
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+
+#Horas option:checked {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+label[for^="prod-"],
+label[for^="noprod-"] {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.55rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+label[for^="prod-"]:hover,
+label[for^="noprod-"]:hover {
+  border-color: var(--color-primario);
+  background-color: var(--color-fondo);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--color-primario);
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+}
+
+label[for="nombre"],
+label[for="correo"],
+label[for="edad"] {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"] {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--fuente-base);
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+button[type="submit"] {
+  display: inline-block;
+  width: 100%;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  font-family: var(--fuente-base);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-texto);
+}
+
+#mensajesError {
+  max-width: 580px;
+  width: 100%;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+#mensajesError ul {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 1rem 1.5rem 1rem 2.2rem;
+  border-radius: 8px;
+}
+
+#resultadosEncuesta {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--color-primario);
+  border-radius: 10px;
+  padding: 2rem;
+  max-width: 580px;
+  width: 100%;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
