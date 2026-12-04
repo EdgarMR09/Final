@@ -4,6 +4,7 @@
   --color-fondo: #e8f1f5;
   --color-superficie: #4bdbe0;
   --color-texto: #0f172a;
+  --color-texto-suave: #475569;
   --color-borde: #37c3e6;
   --fuente-base: system-ui, -apple-system, sans-serif;
 }
@@ -83,6 +84,7 @@ body {
   font-weight: 600;
 }
 
+
 label[for^="prod-"],
 label[for^="noprod-"] {
   display: flex;
@@ -113,6 +115,7 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
+
 label[for="nombre"],
 label[for="correo"],
 label[for="edad"] {
@@ -123,6 +126,7 @@ label[for="edad"] {
   margin-top: 1rem;
   margin-bottom: 0.4rem;
 }
+
 
 input[type="text"],
 input[type="email"],
@@ -145,6 +149,7 @@ input[type="number"]:focus {
   border-color: var(--color-primario);
 }
 
+
 button[type="submit"] {
   display: inline-block;
   width: 100%;
@@ -158,13 +163,14 @@ button[type="submit"] {
   border-radius: 8px;
   cursor: pointer;
   margin-top: 1.5rem;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 button[type="submit"]:hover {
   background-color: var(--color-primario-hover);
   color: var(--color-texto);
 }
+
 
 #mensajesError {
   max-width: 580px;
