@@ -8,6 +8,7 @@
 <body>
     <div id="mensajesError" style="color: red; font-weight: bold;"></div>
 
+
     <form id="formEncuesta">
         <h2>CUANTAS HORAS USAS EL TELEFONO</h2>
         <select id="Horas" size="6" name="horas" required>
@@ -80,6 +81,7 @@
         <input type="number" id="edad" name="edad" min="1" max="120" required><br><br>
 
         <button type="submit">Enviar</button>
+        <a href="reportes.php"><button type="button">Ver Reportes</button></a>
     </form>
 
     <div id="resultadosEncuesta" style="display: none;"></div>
@@ -196,6 +198,64 @@
             })
             .catch(error => {
                 divErrores.innerHTML = `<ul><li>Error de conexión con el servidor. Verifica que Apache esté encendido y accedas desde localhost.</li></ul>`;
+
+            const datosFormulario = new FormData(this);
+
+            fetch('reportes.php', {
+                method: 'POST',
+                body: datosFormulario
+            })
+            .then(res => res.json())
+            .then(respuesta => {
+                if (!respuesta.exito) {
+                    divErrores.innerHTML = `<p>Error al guardar en la base de datos: ${escaparHTML(respuesta.error)}</p>`;
+                    window.scrollTo(0, 0);
+                    return;
+                }
+
+
+                const horasValor = horasSelect.value;
+                const totalProductivas = prodChecks.length;
+                const totalNoProductivas = noprodChecks.length;
+                const totalGeneral = totalProductivas + totalNoProductivas;
+
+                let html = `<p style="color: green; font-weight: bold;">¡Encuesta enviada y guardada en MySQL correctamente!</p>`;
+                html += `<h2>Datos del usuario:</h2>`;
+                html += `<p><strong>Nombre:</strong> ${escaparHTML(nombre)}</p>`;
+                html += `<p><strong>Correo electrónico:</strong> ${escaparHTML(correo)}</p>`;
+                html += `<p><strong>Edad:</strong> ${edad} años</p>`;
+                html += `<br><h2>Horas de uso del teléfono:</h2>`;
+                html += `<h3>${escaparHTML(horasValor)}</h3>`;
+                html += `<br><h2>Apps Productivas:</h2>`;
+                if (totalProductivas > 0) {
+                    prodChecks.forEach(item => {
+                        html += `<h3>${escaparHTML(item.value)}</h3>`;
+                    });
+                } else {
+                    html += `<p>No seleccionaste ningún elemento</p>`;
+                }
+                html += `<p><strong>Total de apps productivas seleccionadas:</strong> ${totalProductivas}</p>`;
+                html += `<br><h2>Apps No Productivas:</h2>`;
+                if (totalNoProductivas > 0) {
+                    noprodChecks.forEach(item => {
+                        html += `<h3>${escaparHTML(item.value)}</h3>`;
+                    });
+                } else {
+                    html += `<p>No seleccionaste ningún elemento</p>`;
+                }
+                html += `<p><strong>Total de apps no productivas seleccionadas:</strong> ${totalNoProductivas}</p>`;
+                html += `<br><h2>Total general de elementos seleccionados: ${totalGeneral}</h2>`;
+                html += `<br><a href="reportes.php"><button type="button">Ver Gráficos y Reportes</button></a> `;
+                html += `<button type="button" onclick="volverAEncuesta()">Responder de nuevo</button>`;
+
+                document.getElementById('formEncuesta').style.display = 'none';
+                const divResultados = document.getElementById('resultadosEncuesta');
+                divResultados.innerHTML = html;
+                divResultados.style.display = 'block';
+                window.scrollTo(0, 0);
+            })
+            .catch(error => {
+                divErrores.innerHTML = `<p>Error de conexión con el servidor: ${error}</p>`;
                 window.scrollTo(0, 0);
             });
         });
