@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Encuesta de Uso del Teléfono</title>
     <link rel="stylesheet" href="estilo_encuesta.css">
+    <a href="acceso.html" class="enlace-volver">← Volver</a>
 </head>
 <body>
     <div id="mensajesError" style="color: red; font-weight: bold;"></div>
@@ -139,7 +140,7 @@
                 return;
             }
 
-            // Enviar datos a la otra pagina de guarda
+
             const formData = new FormData(document.getElementById('formEncuesta'));
 
             fetch('guardar.php', {

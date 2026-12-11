@@ -17,7 +17,7 @@
 
 body {
   font-family: var(--fuente-base);
-  background-color: var(--color-fondo);
+  background: linear-gradient(135deg, #667eea, #764ba2);
   color: var(--color-texto);
   min-height: 100vh;
   display: flex;

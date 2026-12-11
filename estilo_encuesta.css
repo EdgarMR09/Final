@@ -2,7 +2,7 @@
   --color-primario: #d8141e;
   --color-primario-hover: #1fd699;
   --color-fondo: #e8f1f5;
-  --color-superficie: #4bdbe0;
+  --color-superficie: #f1f3f3;
   --color-texto: #0f172a;
   --color-texto-suave: #475569;
   --color-borde: #37c3e6;
@@ -17,7 +17,7 @@
 
 body {
   font-family: var(--fuente-base);
-  background-color: var(--color-fondo);
+  background: linear-gradient(135deg, #667eea, #764ba2);
   color: var(--color-texto);
   min-height: 100vh;
   display: flex;
